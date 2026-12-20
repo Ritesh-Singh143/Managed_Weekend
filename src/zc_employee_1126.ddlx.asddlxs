@@ -4,7 +4,7 @@
                   typeNamePlural: 'Employees',
                   title:{ value: 'Firstname'},
                   description:{ value: 'Id'} }
-@UI.presentationVariant: [{ sortOrder: [{ by: 'Firstname',direction: #ASC }] }]
+@UI.presentationVariant: [{ sortOrder: [{ by: 'Firstname',direction: #ASC }],visualizations: [{type: #AS_LINEITEM }] }]
 
 annotate entity ZC_EMPLOYEE_1126 with
 {
@@ -51,17 +51,19 @@ annotate entity ZC_EMPLOYEE_1126 with
                 purpose: #STANDARD,
                 type: #LINEITEM_REFERENCE,
                 position: 20,
-//                  qualifier: 'EducationP',
+  //                  qualifier: 'EducationP',
                 label : 'Education',
                 targetElement: '_edu'
-//                targetQualifier: 'EducationP'
+  //                targetQualifier: 'EducationP'
                  } ]
 
 
   @UI.lineItem: [{ position : 10, label : 'Employee ID' },
                 { type: #FOR_ACTION, dataAction: 'terminateEmployee', label: 'Terminate Employee' },
                 { type: #FOR_ACTION, dataAction: 'changeEmployementStatus', label: 'Change Employement Status',inline: true,importance: #HIGH },
-                { type: #FOR_ACTION, dataAction: 'changeStatus', label: 'Change Status' }]
+                { type: #FOR_ACTION, dataAction: 'changeStatus', label: 'Change Status' },
+                { type: #FOR_ACTION, dataAction: 'CreateEntry',     label: 'Create a new Entry' },
+                { type: #FOR_ACTION, dataAction: 'CreateStaticEntry', label: 'Create Static Entry' }]
   //  @UI.identification: [{ position : 10, label : 'Employee ID'  }]
   @UI.fieldGroup: [{ position : 10, label : 'Employee ID' ,qualifier: 'Group1' }]
   Id;

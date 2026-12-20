@@ -1,6 +1,7 @@
 projection;
 strict ( 2 );
 use draft;
+use side effects;
 
 define behavior for ZC_EMPLOYEE_1126 alias _emp
 {
@@ -19,6 +20,9 @@ define behavior for ZC_EMPLOYEE_1126 alias _emp
   use action terminateEmployee;
   use action changeEmployementStatus;
   use action changeStatus;
+
+  use action CreateEntry;
+  use action CreateStaticEntry;
 
 }
 

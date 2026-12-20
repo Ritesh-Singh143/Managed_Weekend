@@ -11,7 +11,7 @@ lock master total etag LastChangedAt
 authorization master ( instance )
 //etag master <field_name>
 {
-  create ( authorization : global );
+  create ( authorization : global ) { default function GetDefaultsForCreate; }
   update;
   delete;
 
@@ -19,10 +19,14 @@ authorization master ( instance )
   field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedBy, LocalLastChangedAt;
 
   action ( features : instance ) terminateEmployee result [1] $self;  //Non-Factory Action Button
+  action changeEmployementStatus result [1] $self;     //Non-Factory Action Button
+  action changeStatus parameter ZI_EMPLOYEMENT_STATUS result [1] $self;    //Non-Factory Action Button
 
-  action changeEmployementStatus result [1] $self;
 
-  action changeStatus parameter ZI_EMPLOYEMENT_STATUS result[1] $self;
+  factory action CreateEntry [1];                 //Instance Factory
+  static factory action CreateStaticEntry [1];    //Static Factory
+
+  validation validateAge on save { field Age; }
 
   association _edu { create; with draft; }
 
@@ -68,6 +72,10 @@ authorization dependent by _emp
   field ( readonly ) Id;
   field ( readonly : update ) Coursetype;
   field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedBy, LocalLastChangedAt;
+
+  determination determineRemarks on modify { field Marks; }
+
+  side effects { field Marks affects field Remarks; }
 
   association _emp { with draft; }
 
