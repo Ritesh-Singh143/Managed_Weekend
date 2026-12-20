@@ -1,0 +1,99 @@
+managed implementation in class zbp_i_employee_1126 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_EMPLOYEE_1126 alias _emp
+persistent table zemployee_1126
+draft table zemployee_d
+//with additional save
+//with unmanaged save
+lock master total etag LastChangedAt
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) Id;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedBy, LocalLastChangedAt;
+
+  action ( features : instance ) terminateEmployee result [1] $self;  //Non-Factory Action Button
+
+  action changeEmployementStatus result [1] $self;
+
+  action changeStatus parameter ZI_EMPLOYEMENT_STATUS result[1] $self;
+
+  association _edu { create; with draft; }
+
+  draft action Edit;    // - From Active stage to Draft
+  draft action Activate;   // - fROM Draft to Active
+  draft action Resume;     //
+  draft action Discard;
+  draft determine action Prepare;  //
+
+
+  mapping for zemployee_1126
+    {
+      id                 = id;
+      Firstname          = firstname;
+      Lastname           = lastname;
+      age                = age;
+      Gender             = gender;
+      dob                = dob;
+      city               = city;
+      Country            = country;
+      Designation        = designation;
+      Employementstatus  = employementstatus;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+define behavior for ZI_EDUCATION_1126 alias _edu
+persistent table zeducation_1126
+draft table zeducation_d
+lock dependent by _emp
+authorization dependent by _emp
+//etag master <field_name>
+{
+
+  update;
+  delete;
+
+  field ( readonly ) Id;
+  field ( readonly : update ) Coursetype;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedBy, LocalLastChangedAt;
+
+  association _emp { with draft; }
+
+  mapping for zeducation_1126
+    {
+      id                 = id;
+      Coursetype         = coursetype;
+      InstituitionName   = instituition_name;
+      BoardUniversity    = board_university;
+      MajorSubject       = major_subject;
+      StartDate          = start_date;
+      EndDate            = end_date;
+      PassingYear        = passing_year;
+      GradeType          = grade_type;
+      GradeValue         = grade_value;
+      Marks              = marks;
+      TotMarks           = tot_marks;
+      Remarks            = remarks;
+      Status             = status;
+      city               = city;
+      Country            = country;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}

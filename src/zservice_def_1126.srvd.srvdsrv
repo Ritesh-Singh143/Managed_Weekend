@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition'
+define service ZSERVICE_DEF_1126 {
+  expose ZC_EMPLOYEE_1126;
+  expose ZC_EDUCATION_1126;
+}

@@ -1,0 +1,11 @@
+@EndUserText.label: 'Access Control based on Gender'
+@MappingRole: true
+define role ZEMPLOYEE_ACCESSC_1126 {
+    grant
+        select
+            on
+                ZC_EMPLOYEE_1126
+                    where 
+                        inheriting conditions from entity ZI_EMPLOYEE_1126;
+                        
+}

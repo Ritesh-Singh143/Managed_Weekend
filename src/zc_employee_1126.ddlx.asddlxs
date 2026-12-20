@@ -1,0 +1,150 @@
+@Metadata.layer: #CORE
+@Search.searchable: true
+@UI.headerInfo :{ typeName: 'Employee',
+                  typeNamePlural: 'Employees',
+                  title:{ value: 'Firstname'},
+                  description:{ value: 'Id'} }
+@UI.presentationVariant: [{ sortOrder: [{ by: 'Firstname',direction: #ASC }] }]
+
+annotate entity ZC_EMPLOYEE_1126 with
+{
+
+  @UI.facet: [ { id : 'ParentId',
+                purpose: #STANDARD,
+                type: #COLLECTION,
+                position: 10,
+                label : 'Employee' },
+
+
+               { id : 'Group1',
+               parentId: 'ParentId',
+                purpose: #STANDARD,
+                type: #FIELDGROUP_REFERENCE,
+                position: 10,
+                label : 'Group1',
+                targetQualifier: 'Group1' },
+
+                { id : 'Group2',
+                parentId: 'ParentId',
+                purpose: #STANDARD,
+                type: #FIELDGROUP_REFERENCE,
+                position: 20,
+                label : 'Group2',
+                targetQualifier: 'Group2' },
+
+                { id : 'Group3',
+                parentId: 'ParentId',
+                purpose: #STANDARD,
+                type: #FIELDGROUP_REFERENCE,
+                position: 30,
+                label : 'Group3',
+                targetQualifier: 'Group3' },
+
+               { id : 'Employee',
+               parentId: 'ParentId',
+                purpose: #STANDARD,
+                type: #IDENTIFICATION_REFERENCE,
+                position: 40,
+                label : 'Group4' },
+
+                { id : 'Education',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                position: 20,
+//                  qualifier: 'EducationP',
+                label : 'Education',
+                targetElement: '_edu'
+//                targetQualifier: 'EducationP'
+                 } ]
+
+
+  @UI.lineItem: [{ position : 10, label : 'Employee ID' },
+                { type: #FOR_ACTION, dataAction: 'terminateEmployee', label: 'Terminate Employee' },
+                { type: #FOR_ACTION, dataAction: 'changeEmployementStatus', label: 'Change Employement Status',inline: true,importance: #HIGH },
+                { type: #FOR_ACTION, dataAction: 'changeStatus', label: 'Change Status' }]
+  //  @UI.identification: [{ position : 10, label : 'Employee ID'  }]
+  @UI.fieldGroup: [{ position : 10, label : 'Employee ID' ,qualifier: 'Group1' }]
+  Id;
+  @UI.lineItem: [{ position : 20, label : 'First Name' }]
+  //  @UI.identification: [{ position : 20, label : 'First Name' }]
+  @UI.fieldGroup: [{ position : 20, label : 'First Name',qualifier: 'Group1'  }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.6
+  @UI.selectionField: [{ position: 10  }]
+  @EndUserText:{ label: 'First Name' }
+  Firstname;
+  @UI.lineItem: [{ position : 30, label : 'Last Name' }]
+  //  @UI.identification: [{ position : 30, label : 'Last Name' }]
+  @UI.fieldGroup: [{ position : 30, label : 'Last Name',qualifier: 'Group1'  }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.6
+  @UI.selectionField: [{ position: 20  }]
+  Lastname;
+  @UI.lineItem: [{ position : 40, label : 'Age' }]
+  //  @UI.identification: [{ position : 40, label : 'Age'  }]
+  @UI.fieldGroup: [{ position : 40, label : 'Age' ,qualifier: 'Group1'  }]
+  Age;
+  @UI.lineItem: [{ position : 50, label : 'Gender' }]
+  //  @UI.identification: [{position : 50, label : 'Gender'   }]
+  @UI.fieldGroup: [{ position : 50, label : 'Gender' ,qualifier: 'Group1'  }]
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{ entity :{ name :'ZI_GENDER_1126' , element: 'value' },
+                                       useForValidation: true } ]
+  // additionalBinding: [{ element: 'description',localElement: 'Designation' }] }]
+  Gender;
+  @UI.lineItem: [{ position : 60, label : 'Date of Birth' }]
+  //  @UI.identification: [{ position : 60, label : 'Date of Birth' }]
+  @UI.fieldGroup: [{ position : 60, label : 'Date of Birth' ,qualifier: 'Group1' }]
+  Dob;
+  @UI.lineItem: [{ position : 70, label : 'City' }]
+  //  @UI.identification: [{position : 70, label : 'City'  }]
+  @UI.fieldGroup: [{ position : 10, label : 'City',qualifier: 'Group2'   }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.6
+  @UI.selectionField: [{ position: 30  }]
+  City;
+  @UI.lineItem: [{ position : 80, label : 'Country' }]
+  //  @UI.identification: [{  position : 80, label : 'Country' }]
+  @UI.fieldGroup: [{position : 20, label : 'Country' ,qualifier: 'Group2'  }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.6
+  @UI.selectionField: [{ position: 40  }]
+  Country;
+  @UI.lineItem: [{ position : 90, label : 'Designation' }]
+  //  @UI.identification: [{ position : 90, label : 'Designation' }]
+  @UI.fieldGroup: [{  position : 10, label : 'Designation',qualifier: 'Group3' }]
+  @Search.defaultSearchElement: true
+  @UI.selectionField: [{ position: 50  }]
+  Designation;
+  @UI.lineItem: [{ position : 100, label : 'Employement Status' }]
+  //  @UI.identification: [{ position : 100, label : 'Employement Status' }]
+  @UI.fieldGroup: [{ position : 20, label : 'Employement Status',qualifier: 'Group3' }]
+  Employementstatus;
+  @UI.lineItem: [{ position : 110, label : 'Created By' }]
+  @UI.identification: [{ position : 110, label : 'Created By'  }]
+  @UI.selectionField: [{ position: 60  }]
+  //  @EndUserText:{ label: 'Created' }
+  CreatedBy;
+  @UI.lineItem: [{ position : 120, label : 'Created At' }]
+  @UI.identification: [{ position : 120, label : 'Created At' }]
+  CreatedAt;
+  @UI.lineItem: [{ position : 130, label : 'Last Changed By' }]
+  @UI.identification: [{ position : 130, label : 'Last Changed By' }]
+  LastChangedBy;
+  @UI.lineItem: [{ position : 140, label : 'Last Changed At' }]
+  @UI.identification: [{ position : 140, label : 'Last Changed At' }]
+  LastChangedAt;
+  @UI.lineItem: [{ position : 150, label : 'Local Last Changed By' }]
+  @UI.identification: [{ position : 150, label : 'Local Last Changed By' }]
+  LocalLastChangedBy;
+  @UI.lineItem: [{ position : 160, label : 'Local Last Changed At' }]
+  @UI.identification: [{ position : 160, label : 'Local Last Changed At' }]
+  LocalLastChangedAt;
+
+  @Search.defaultSearchElement: true
+  _edu;
+
+  /* Associations */
+  //  _edu;
+
+}

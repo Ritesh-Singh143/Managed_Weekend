@@ -1,0 +1,10 @@
+@EndUserText.label: 'Access Control based on Gender'
+@MappingRole: true
+define role ZEMPLOYEE_ACCESS_1126 {
+    grant
+        select
+            on
+                ZI_EMPLOYEE_1126
+                    where
+                        Gender = 'M' OR Gender = 'F' or Gender = '';
+}

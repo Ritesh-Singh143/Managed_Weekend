@@ -1,0 +1,31 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_EMPLOYEE_1126 alias _emp
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _edu { create; with draft; }
+
+  use action Edit;
+  use action Activate;
+  use action Resume;
+  use action Discard;
+  use action Prepare;
+
+  use action terminateEmployee;
+  use action changeEmployementStatus;
+  use action changeStatus;
+
+}
+
+define behavior for ZC_EDUCATION_1126 alias _edu
+{
+  use update;
+  use delete;
+
+  use association _emp { with draft; }
+}
